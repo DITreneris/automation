@@ -1,46 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "echo skip",
+  "buildCommand": "echo redirect-only",
+  "outputDirectory": ".",
   "redirects": [
-    { "source": "/og-image.png", "destination": "/assets/img/og/og-image.png", "permanent": true },
-    { "source": "/01_og_image.png", "destination": "/assets/img/og/01_og_image.png", "permanent": true },
-    { "source": "/favicon.svg", "destination": "/assets/img/icons/favicon.svg", "permanent": true },
-    { "source": "/favicon-16x16.png", "destination": "/assets/img/icons/favicon-16x16.png", "permanent": true },
-    { "source": "/favicon-32x32.png", "destination": "/assets/img/icons/favicon-32x32.png", "permanent": true },
-    { "source": "/apple-touch-icon.png", "destination": "/assets/img/icons/apple-touch-icon.png", "permanent": true },
-    { "source": "/android-chrome-192x192.png", "destination": "/assets/img/icons/android-chrome-192x192.png", "permanent": true },
-    { "source": "/android-chrome-512x512.png", "destination": "/assets/img/icons/android-chrome-512x512.png", "permanent": true }
-  ],
-  "headers": [
-    {
-      "source": "/assets/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/((?:css|js)/.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
-      ]
-    }
+    { "source": "/(.*)priva(cy|tumas)(.*)", "destination": "https://www.promptanatomy.app/privacy", "statusCode": 301 },
+    { "source": "/:loc(et|lv|de|ja|zh)/:path*", "destination": "https://www.promptanatomy.app/playbooks/library/en/", "statusCode": 301 },
+    { "source": "/lt/:path*", "destination": "https://www.promptanatomy.app/playbooks/library/lt/", "statusCode": 301 },
+    { "source": "/((?!google7305663b2567346e\\.html$|[0-9a-f]{32}\\.txt$).*)", "destination": "https://www.promptanatomy.app/playbooks/library/en/", "statusCode": 301 }
   ]
 }
